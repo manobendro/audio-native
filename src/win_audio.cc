@@ -71,7 +71,7 @@ public:
         if (m_masterVoice) m_masterVoice->SetVolume(level);
     }
 
-    uint64_t play(const AudioBuffer& buf, float volume, bool loop) override {
+    uint64_t play(const PcmBuffer& buf, float volume, bool loop) override {
         if (!m_xaudio || !m_masterVoice) return 0;
 
         // Build WAVEFORMATEX for 32-bit float PCM

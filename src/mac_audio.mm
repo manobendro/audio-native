@@ -137,7 +137,7 @@ public:
         m_masterVolume.store(level, std::memory_order_relaxed);
     }
 
-    uint64_t play(const AudioBuffer& buf, float volume, bool loop) override {
+    uint64_t play(const PcmBuffer& buf, float volume, bool loop) override {
         auto vs           = std::make_shared<VoiceState>();
         vs->samples       = buf.samples;
         vs->channels      = buf.channels;

@@ -107,7 +107,7 @@ static std::string toLower(std::string s) {
     return s;
 }
 
-AudioBuffer AudioEngine::decodeFile(const std::string& path) {
+PcmBuffer AudioEngine::decodeFile(const std::string& path) {
     auto data = readFile(path);
     // Determine format by extension
     auto dot = path.rfind('.');
@@ -128,7 +128,7 @@ AudioBuffer AudioEngine::decodeFile(const std::string& path) {
 // ── WAV decoder ─────────────────────────────────────────────────────────────
 // Supports PCM-16 and PCM-32 RIFF/WAV
 
-AudioBuffer AudioEngine::decodeWav(const std::vector<uint8_t>& data) {
+PcmBuffer AudioEngine::decodeWav(const std::vector<uint8_t>& data) {
     if (data.size() < 44)
         throw std::runtime_error("audio-native: WAV file too small");
 
@@ -176,7 +176,7 @@ AudioBuffer AudioEngine::decodeWav(const std::vector<uint8_t>& data) {
     if (audioFmt != 1 && audioFmt != 3)
         throw std::runtime_error("audio-native: WAV: only PCM (format 1/3) supported");
 
-    AudioBuffer out;
+    PcmBuffer out;
     out.sampleRate = sampleRate;
     out.channels   = channels;
 
@@ -214,11 +214,11 @@ AudioBuffer AudioEngine::decodeWav(const std::vector<uint8_t>& data) {
 
 // ── MP3 decoder (minimp3) ────────────────────────────────────────────────────
 
-AudioBuffer AudioEngine::decodeMp3(const std::vector<uint8_t>& data) {
+PcmBuffer AudioEngine::decodeMp3(const std::vector<uint8_t>& data) {
     mp3dec_t dec;
     mp3dec_init(&dec);
 
-    AudioBuffer out;
+    PcmBuffer out;
     out.sampleRate = 0;
     out.channels   = 0;
 
@@ -252,7 +252,7 @@ AudioBuffer AudioEngine::decodeMp3(const std::vector<uint8_t>& data) {
 
 // ── OGG decoder (stb_vorbis) ─────────────────────────────────────────────────
 
-AudioBuffer AudioEngine::decodeOgg(const std::vector<uint8_t>& data) {
+PcmBuffer AudioEngine::decodeOgg(const std::vector<uint8_t>& data) {
     int error = 0;
     stb_vorbis* v = stb_vorbis_open_memory(data.data(),
                                             static_cast<int>(data.size()),
@@ -264,7 +264,7 @@ AudioBuffer AudioEngine::decodeOgg(const std::vector<uint8_t>& data) {
     stb_vorbis_info info = stb_vorbis_get_info(v);
     int totalSamples = stb_vorbis_stream_length_in_samples(v);
 
-    AudioBuffer out;
+    PcmBuffer out;
     out.sampleRate = static_cast<uint32_t>(info.sample_rate);
     out.channels   = static_cast<uint32_t>(info.channels);
     out.samples.resize(static_cast<size_t>(totalSamples) * info.channels);

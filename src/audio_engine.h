@@ -29,15 +29,15 @@ public:
 
 private:
     std::unique_ptr<IPlatformAudio>                       m_platform;
-    std::unordered_map<std::string, AudioBuffer>          m_cache;
+    std::unordered_map<std::string, PcmBuffer>          m_cache;
     std::unordered_map<std::string, uint64_t>             m_playingInstances;
     std::mutex                                             m_mutex;
     bool                                                   m_initialized{false};
 
-    static AudioBuffer decodeFile(const std::string& path);
-    static AudioBuffer decodeWav(const std::vector<uint8_t>& data);
-    static AudioBuffer decodeMp3(const std::vector<uint8_t>& data);
-    static AudioBuffer decodeOgg(const std::vector<uint8_t>& data);
+    static PcmBuffer decodeFile(const std::string& path);
+    static PcmBuffer decodeWav(const std::vector<uint8_t>& data);
+    static PcmBuffer decodeMp3(const std::vector<uint8_t>& data);
+    static PcmBuffer decodeOgg(const std::vector<uint8_t>& data);
 
     static std::string generateId();
 };

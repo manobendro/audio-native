@@ -4,7 +4,7 @@
 #include <vector>
 
 // Raw PCM buffer stored in memory after decoding
-struct AudioBuffer {
+struct PcmBuffer {
     std::vector<float>  samples;      // Interleaved float PCM [-1.0, 1.0]
     uint32_t            sampleRate;
     uint32_t            channels;
@@ -27,7 +27,7 @@ public:
 
     // Submit PCM for playback; returns a playback instance id (0 = failure)
     // volume [0.0-1.0], loop = repeat indefinitely
-    virtual uint64_t play(const AudioBuffer& buf, float volume, bool loop) = 0;
+    virtual uint64_t play(const PcmBuffer& buf, float volume, bool loop) = 0;
 
     // Stop a playing instance by its playback id
     virtual void stop(uint64_t instanceId) = 0;

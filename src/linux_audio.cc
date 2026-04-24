@@ -50,7 +50,7 @@ public:
         m_masterVolume.store(std::clamp(level, 0.0f, 1.0f), std::memory_order_relaxed);
     }
 
-    uint64_t play(const AudioBuffer& buf, float volume, bool loop) override {
+    uint64_t play(const PcmBuffer& buf, float volume, bool loop) override {
         auto voice           = std::make_shared<LinuxVoice>();
         voice->samples       = buf.samples;
         voice->channels      = buf.channels;

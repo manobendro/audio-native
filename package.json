@@ -1,0 +1,29 @@
+{
+    "name": "audio-native",
+    "version": "1.0.0",
+    "description": "Native Node.js addon for low-latency in-memory audio playback (Electron main process)",
+    "main": "index.js",
+    "types": "index.d.ts",
+    "scripts": {
+        "build": "node-gyp rebuild",
+        "build:debug": "node-gyp rebuild --debug",
+        "clean": "node-gyp clean",
+        "test": "node --test test/audio_native.test.js"
+    },
+    "dependencies": {
+        "node-addon-api": "^8.3.0"
+    },
+    "devDependencies": {
+        "node-gyp": "^10.2.0"
+    },
+    "keywords": [
+        "audio",
+        "native",
+        "electron",
+        "napi",
+        "xaudio2",
+        "coreaudio"
+    ],
+    "license": "MIT",
+    "gypfile": true
+}
